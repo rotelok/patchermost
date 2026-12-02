@@ -1,0 +1,28 @@
+diff --git a/server/Makefile b/server/Makefile
+index 51973b06cd..e18eeec6e9 100644
+--- a/server/Makefile
++++ b/server/Makefile
+@@ -56,7 +56,7 @@ MMCTL_LDFLAGS += -X "$(MMCTL_PKG).commitDate=$(MMCTL_COMMIT_DATE)"
+ 
+ # Enterprise
+ BUILD_ENTERPRISE_DIR ?= ../../enterprise
+-BUILD_ENTERPRISE ?= true
++BUILD_ENTERPRISE ?= false
+ BUILD_ENTERPRISE_READY = false
+ BUILD_TYPE_NAME = team
+ BUILD_HASH_ENTERPRISE = none
+diff --git a/server/channels/app/limits.go b/server/channels/app/limits.go
+index 45448e4b2b..2c4f768f24 100644
+--- a/server/channels/app/limits.go
++++ b/server/channels/app/limits.go
+@@ -10,8 +10,8 @@ import (
+ )
+ 
+ const (
+-	maxUsersLimit     = 200
+-	maxUsersHardLimit = 250
++	maxUsersLimit     = 2000
++	maxUsersHardLimit = 2500
+ )
+ 
+ // GetServerLimits returns the server's seat/post-history limits. The license-derived
