@@ -1,0 +1,5 @@
+# Mattermost source checkout created by scripts/clone-mattermost.sh
+/mattermost/
+
+# Build output from scripts/build.sh
+/builds/
