@@ -7,6 +7,21 @@ patches, and build a server package.
 This repository contains no Mattermost source code beyond what the patches
 themselves change. It is not affiliated with or endorsed by Mattermost, Inc.
 
+## Inspiration
+
+This project is inspired by
+[Mostlymatter](https://framagit.org/framasoft/framateam/mostlymatter/), the
+fork of Mattermost "without users limit" maintained by
+[Framasoft](https://framasoft.org/) for its Framateam service. Mostlymatter
+publishes a full fork and ready-made binaries; this repository takes a lighter
+approach: a few small patches applied to unmodified upstream releases, so you
+can see exactly what changes and build it yourself. The user-limit patch
+follows the same idea as Mostlymatter, and the Bleve restoration is an
+addition of this project.
+
+If you just want Mattermost without the user limit and do not need Bleve,
+consider using Mostlymatter directly.
+
 ## Patches
 
 | Patch | Applies to | What it does |
@@ -19,9 +34,6 @@ themselves change. It is not affiliated with or endorsed by Mattermost, Inc.
 Each patch was checked with `git apply --check` against the ref listed above.
 A patch is not expected to apply to any other release. If upstream has moved
 on, `git apply` will refuse rather than produce a half-patched tree.
-
-The idea for the limits patch comes from
-[mostlymatter](https://framagit.org/framasoft/framateam/mostlymatter/).
 
 ### About the Bleve restoration
 
@@ -203,8 +215,11 @@ sure, the index can be purged from the same System Console page or deleted.
 
 ## License
 
-The patches modify Mattermost source code and are distributed under the
-licenses of the files they change; see the
+This project, including the scripts and patches, is licensed under the
+[GNU Affero General Public License v3.0](LICENSE).
+
+The patches modify Mattermost source code, which is licensed under the terms
+in the
 [Mattermost license](https://github.com/mattermost/mattermost/blob/master/LICENSE.txt)
 (AGPL-3.0 for most of the server, Apache-2.0 for `webapp/`, `server/public/`,
 `server/i18n/`, and `server/templates/`). Packages you build from patched
